@@ -46,7 +46,7 @@ public class TokenService {
         tokenRepository.deleteById(id);
     }
 
-    public Token getTokenByToken(String token) {
+    public Token getTokenByValue(String token) {
         return tokenRepository.findByToken(token).stream().findFirst().orElse(null);
     }
 }

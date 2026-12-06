@@ -10,6 +10,7 @@ import myframework.utils.ModelView;
 import myframework.utils.MapFile;
 
 import entities.Patient;
+import entities.Token;
 
 import java.util.Arrays;
 import java.util.List;
@@ -111,11 +112,17 @@ public class PatientController {
     public Patient getPatient(Long id, String token) {
         System.out.println("\n getPatient in patientcontroller using get ");
 
-        // TokenService tokenService = new TokenService();
-        // if (token == null || token.isEmpty()) {
-        //     System.out.println("Token is missing or empty.");
-        //     return null; // or throw an exception, or return an error response
-        // }    
+        TokenService tokenService = new TokenService();
+        if (token == null || token.isEmpty()) {
+            System.out.println("Token is missing or empty.");
+            return null; 
+        }    
+
+        Token t = tokenService.getTokenByValue(token);
+        if (t == null) {
+            System.out.println("Token is invalid.");
+            return null;
+        }
         PatientService patientService = new PatientService();
         Patient patient = patientService.getPatientById(id);
 
