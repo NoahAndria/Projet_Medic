@@ -15,6 +15,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import service.PatientService;
+import service.TokenService;
+import service.RabbitMQService;
 
 @Controller
 public class PatientController {
@@ -43,7 +45,15 @@ public class PatientController {
         System.out.println("\n savePatient in patientcontroller using post ");
         ModelView mv = new ModelView("index");
         PatientService patientService = new PatientService();
-        patientService.savePatient(p);
+        Patient saved = patientService.savePatientAndReturn(p);
+
+        try{
+            RabbitMQService rabbitMQService = new RabbitMQService();
+            rabbitMQService.publish(saved.getId().toString());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         return mv;
     }
 
@@ -98,11 +108,18 @@ public class PatientController {
 
     @UrlMapping(name = "/api/patient/get", method = "GET")
     @RestAPI
-    public Patient getPatient(Long id) {
+    public Patient getPatient(Long id, String token) {
         System.out.println("\n getPatient in patientcontroller using get ");
-            
+
+        // TokenService tokenService = new TokenService();
+        // if (token == null || token.isEmpty()) {
+        //     System.out.println("Token is missing or empty.");
+        //     return null; // or throw an exception, or return an error response
+        // }    
         PatientService patientService = new PatientService();
         Patient patient = patientService.getPatientById(id);
+
+
         
         return patient;
     }

@@ -16,6 +16,7 @@
         </provider>
 
         <class>entities.Patient</class>
+        <class>entities.Token</class>
 
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
 

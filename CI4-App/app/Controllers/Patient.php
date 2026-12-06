@@ -13,8 +13,7 @@ class Patient extends BaseController
             return $this->response->setStatusCode(500) ->setBody('API URL is not configured.');
         }
 
-        // Build the API endpoint using the same ID
-        $url = $apiBaseUrl . '?' . 'id=' . $id;
+        $url = $apiBaseUrl . '?' . 'id=' . $id . '&token=' . env('fetch_token', 'jennystoken69');
 
         try {
             $client = service('curlrequest');
@@ -41,10 +40,8 @@ class Patient extends BaseController
                     ->setBody('Unable to retrieve patient information.');
             }
 
-            // Convert JSON into a PHP array
             $patient = json_decode($response->getBody(),true);
 
-            // Validate the API response
             if (
                 !is_array($patient) ||
                 !isset(
@@ -59,7 +56,6 @@ class Patient extends BaseController
                     ->setBody('Invalid patient data received.');
             }
 
-            // Display the patient page
             return view('patient/show', [
                 'patient' => $patient
             ]);

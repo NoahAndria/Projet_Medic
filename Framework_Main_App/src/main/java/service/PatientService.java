@@ -18,6 +18,10 @@ public class PatientService {
         patientRepository.save(patient);
     }
 
+    public Patient savePatientAndReturn(Patient patient) {
+        return patientRepository.save(patient);
+    }
+
     public void deletePatientById(Long id) {
         Patient patient = getPatientById(id);
         if (patient != null) {
@@ -41,4 +45,5 @@ public class PatientService {
     public void deletePatient(Long id) {
         patientRepository.deleteById(id);
     }
+    
 }

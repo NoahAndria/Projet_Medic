@@ -107,4 +107,50 @@ public class QrSyncService {
 
         return result;
     }
+
+
+    public String sync(Long idPatient) throws IOException, WriterException {
+
+            String id = idPatient.toString();
+            if (!id.matches("[a-zA-Z0-9_-]+")) {
+                throw new IOException("Identifiant patient invalide : " + id);
+            }
+
+            Path directory = Paths.get(storageRoot,id,"QrCode");
+            // usr/locale/medecin/{id}/QrCode
+
+            Path file = directory.resolve(id + "QrCode");
+
+            if (Files.exists(file)) {
+                throw new IOException(
+                    "Chemin occupé par un fichier non régulier : "
+                    + file
+                );
+            }
+
+            Files.createDirectories(directory);
+            String url = qrCodeLink + id;
+            QRCodeWriter writer = new QRCodeWriter();
+
+            BitMatrix matrix = writer.encode(url,BarcodeFormat.QR_CODE,300,300);
+            
+            // fichier temporaire
+            Path temp = Files.createTempFile(directory, "qr-", ".tmp");
+
+            try {
+                MatrixToImageWriter.writeToPath(matrix,"PNG",temp);
+
+                // deplacer le fichier temporaire
+                try {
+                    Files.move(temp, file,StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException e) {
+                    Files.move(temp, file);
+                }
+
+            } finally {
+                Files.deleteIfExists(temp);
+            }
+
+            return "Procedure ended with success for patient id : " + id + "\n";
+    }
 }

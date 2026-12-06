@@ -400,6 +400,7 @@
             <div class="form-footer">
                 Patient Management 
             </div>
+            <a href="../"><button>Retour</button></a>
 
         </main>
 

@@ -8,16 +8,20 @@
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-11-26T15:47:49.947+03:00  INFO 10748 --- [qr-generator] [           main] com.example.QrApplication                : Starting QrApplication v0.0.1-SNAPSHOT using Java 21.0.13.0.3 with PID 10748 (/home/noah/S5/Mini-Projet Patient/auto-qr-generator/demo/target/demo-0.0.1-SNAPSHOT.jar started by noah in /home/noah/S5/Mini-Projet Patient/auto-qr-generator/demo)
-2026-11-26T15:47:49.949+03:00  INFO 10748 --- [qr-generator] [           main] com.example.QrApplication                : No active profile set, falling back to 1 default profile: "default"
-2026-11-26T15:47:50.448+03:00  INFO 10748 --- [qr-generator] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8090 (http)
-2026-11-26T15:47:50.457+03:00  INFO 10748 --- [qr-generator] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-26T15:47:50.457+03:00  INFO 10748 --- [qr-generator] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-26T15:47:50.472+03:00  INFO 10748 --- [qr-generator] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 496 ms
-2026-11-26T15:47:50.713+03:00  INFO 10748 --- [qr-generator] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8090 (http) with context path '/'
-2026-11-26T15:47:50.724+03:00  INFO 10748 --- [qr-generator] [           main] com.example.QrApplication                : Started QrApplication in 0.97 seconds (process running for 1.185)
-2026-11-26T15:47:51.585+03:00  INFO 10748 --- [qr-generator] [nio-8090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-26T15:47:51.585+03:00  INFO 10748 --- [qr-generator] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-26T15:47:51.586+03:00  INFO 10748 --- [qr-generator] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-11-26T14:42:14.922+03:00  INFO 10748 --- [qr-generator] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-26T14:42:14.934+03:00  INFO 10748 --- [qr-generator] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-06T14:15:49.381+03:00  INFO 9010 --- [qr-generator] [           main] com.example.QrApplication                : Starting QrApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 9010 (/home/noah/S5/Mini-Projet Patient/auto-qr-generator/demo/target/demo-0.0.1-SNAPSHOT.jar started by noah in /home/noah/S5/Mini-Projet Patient/auto-qr-generator/demo)
+2026-12-06T14:15:49.383+03:00  INFO 9010 --- [qr-generator] [           main] com.example.QrApplication                : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T14:15:50.130+03:00  INFO 9010 --- [qr-generator] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8090 (http)
+2026-12-06T14:15:50.143+03:00  INFO 9010 --- [qr-generator] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T14:15:50.143+03:00  INFO 9010 --- [qr-generator] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-06T14:15:50.163+03:00  INFO 9010 --- [qr-generator] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 751 ms
+RabbitMQ Consumer initialized!
+2026-12-06T14:15:50.579+03:00  INFO 9010 --- [qr-generator] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8090 (http) with context path '/'
+2026-12-06T14:15:50.582+03:00  INFO 9010 --- [qr-generator] [           main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-12-06T14:15:50.790+03:00  INFO 9010 --- [qr-generator] [           main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#318c68d5:0/SimpleConnection@36bed37a [delegate=amqp://guest@127.0.0.1:5672/, localPort=34588]
+2026-12-06T14:15:50.825+03:00  INFO 9010 --- [qr-generator] [           main] com.example.QrApplication                : Started QrApplication in 1.647 seconds (process running for 1.888)
+2026-12-06T14:15:50.989+03:00  INFO 9010 --- [qr-generator] [nio-8090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T14:15:50.989+03:00  INFO 9010 --- [qr-generator] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T14:15:50.990+03:00  INFO 9010 --- [qr-generator] [nio-8090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Message received: 12
+QR code generation result: Procedure ended with success for patient id : 12
+
