@@ -1,0 +1,10 @@
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/entities/Jouet.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/service/PatientService.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/entities/Patient.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/controllers/PatientController.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/config/JpaConfig.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/config/JpaUtil.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/controllers/Test1Controller.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/service/RabbitMQService.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/repositories/PatientRepository.java
+/home/noah/S5/Mini-Projet Patient/Framework_Main_App/src/main/java/entities/CategorieJouet.java

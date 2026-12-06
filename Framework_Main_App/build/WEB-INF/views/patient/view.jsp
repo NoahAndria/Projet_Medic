@@ -359,7 +359,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="prenom">Prénom</label>
+                    <label for="prenom">Prenom</label>
                     <input
                         id="prenom"
                         name="p.prenom"
@@ -408,6 +408,7 @@
                 </div>
 
                 <input type="hidden" name="p.id" value="<%= p != null ? p.getId() : "" %>">
+                
 
                 
 
@@ -416,10 +417,11 @@
                 </button>
 
             </form>
-
+             <img src="http://medic.cdn/<%= p != null ? p.getId() : "" %>/QrCode/<%= p != null ? p.getId() : "" %>QrCode" alt="Patient Image" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
             <div class="form-footer">
-                Patient Management • Propulsé par Naf Framework
+                Patient Management 
             </div>
+            <a href="../"><button>Retour</button></a>
 
         </main>
 

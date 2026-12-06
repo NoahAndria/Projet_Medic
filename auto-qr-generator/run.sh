@@ -45,4 +45,4 @@ fi
 echo "Spring Boot is responding!"
 
 # 4. Start the automation
-./run-automated.sh
+# ./run-automated.sh

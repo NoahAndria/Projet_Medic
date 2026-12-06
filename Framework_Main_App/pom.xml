@@ -29,6 +29,8 @@
         </dependencies>
     </dependencyManagement>
 
+
+
     <dependencies>
 
         <!-- Hibernate -->
@@ -64,6 +66,12 @@
             <groupId>org.springframework</groupId>
             <artifactId>spring-jdbc</artifactId>
             <version>6.2.19</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.rabbitmq</groupId>
+            <artifactId>amqp-client</artifactId>
+            <version>5.36.0</version>
         </dependency>
 
     </dependencies>
